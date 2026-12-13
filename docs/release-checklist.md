@@ -8,7 +8,7 @@
 - [ ] Thresholds superados.
 - [ ] Comparación contra Champion aprobada.
 - [ ] `Approval_Check=Approved` aplicado.
-- [ ] Endpoint `iris-classifier` en `READY`.
+- [ ] Endpoint del ambiente (`iris-classifier-dev` o `iris-classifier`) en `READY`.
 - [ ] Smoke test exitoso.
 - [ ] Alias `Champion` actualizado.
 - [ ] Activity Log y evidencia revisados.

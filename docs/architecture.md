@@ -91,4 +91,10 @@ notebook `create_deployment_job.ipynb` conserva el nombre por compatibilidad,
 pero ya no crea ni resetea jobs: sólo registra `deployment_job_id` en el modelo.
 
 Las utilidades se encuentran en `src/iris_mlflow_utils`: `config.py`,
-`data.py`, `evaluation.py`, `deployment.py`, `registry.py` y `serving.py`.
+`runtime.py`, `constants.py`, `data.py`, `feature_table.py`, `evaluation.py`,
+`registry.py`, `deployment.py`, `local_deployment.py`, `serving.py` y
+`monitoring.py`.
+
+El bundle declara además el job `model_monitoring`, que ejecuta
+`ops/databricks/monitor_endpoint.py` sobre la inference table del endpoint sin
+modificar aliases ni serving. Ver [monitoring.md](monitoring.md).

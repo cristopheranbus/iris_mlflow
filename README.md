@@ -283,6 +283,7 @@ contrato funcional.
 | [`src/iris_mlflow_utils/deployment.py`](src/iris_mlflow_utils/deployment.py) | Implementa gates, create/update del endpoint, rollback y promoción posterior al smoke test. |
 | [`src/iris_mlflow_utils/serving.py`](src/iris_mlflow_utils/serving.py) | Construye payloads, administra el endpoint y ejecuta verificaciones de inferencia. |
 | [`src/iris_mlflow_utils/local_deployment.py`](src/iris_mlflow_utils/local_deployment.py) | Simula aprobación y despliegue local, y genera manifiestos auditables. |
+| [`src/iris_mlflow_utils/monitoring.py`](src/iris_mlflow_utils/monitoring.py) | Evalúa salud operacional del endpoint (alert-only) sin mover `Champion`. |
 | [`src/iris_mlflow_utils/__init__.py`](src/iris_mlflow_utils/__init__.py) | Expone la interfaz pública del paquete compartido. |
 
 ### Configuración y datos
@@ -290,6 +291,8 @@ contrato funcional.
 | Componente | Funcionalidad |
 |---|---|
 | [`config/training.toml`](config/training.toml) | Fuente versionada de parámetros de entrenamiento, runtime, MLflow y deployment. |
+| [`config/promotion.dev.toml`](config/promotion.dev.toml), [`config/promotion.prod.toml`](config/promotion.prod.toml) | Reglas versionadas de promoción de Challenger a Champion por ambiente. |
+| [`config/monitoring.toml`](config/monitoring.toml) | Ventana, mínimo de observaciones y umbrales del monitoreo operacional. |
 | [`config/local.env.example`](config/local.env.example) | Plantilla de variables permitidas para una ejecución local. |
 | [`data/local/iris_features.csv`](data/local/iris_features.csv) | Dataset de desarrollo usado exclusivamente en modo local. |
 | [`pyproject.toml`](pyproject.toml) | Define el paquete, sus dependencias y la configuración de pytest y cobertura. |
@@ -305,6 +308,8 @@ contrato funcional.
 | [`.github/workflows/01-code-quality.yml`](.github/workflows/01-code-quality.yml) | Ejecuta tests, cobertura, análisis estático, auditoría y build del paquete. |
 | [`.github/workflows/02-security-scanning.yml`](.github/workflows/02-security-scanning.yml) | Escanea el historial completo para impedir la publicación de secretos. |
 | [`.github/workflows/03-databricks-deployment.yml`](.github/workflows/03-databricks-deployment.yml) | Valida el bundle y despliega a Databricks cuando el interruptor operativo está habilitado. |
+| [`.github/workflows/04-production-monitoring.yml`](.github/workflows/04-production-monitoring.yml) | Ejecuta el monitoreo cada seis horas y abre o cierra Issues `ml-monitoring`. |
+| [`ops/databricks/monitor_endpoint.py`](ops/databricks/monitor_endpoint.py) | Agrega la inference table del endpoint y emite una decisión de monitoreo. |
 | [`ops/databricks/preflight.py`](ops/databricks/preflight.py) | Verifica cuenta, identidad, tabla, modelo y grants antes del despliegue. |
 | [`ops/databricks/bootstrap_permissions.ps1`](ops/databricks/bootstrap_permissions.ps1) | Aplica permisos mínimos de Unity Catalog con una identidad administradora. |
 
@@ -389,6 +394,8 @@ permisos, preflight y reactivación del despliegue.
 - [Rollback](docs/rollback.md): restauración del endpoint y de `Champion`.
 - [Política de promoción](docs/promotion-policy.md): reglas versionadas para pasar de Challenger a Champion.
 - [Monitoreo](docs/monitoring.md): inference tables, umbrales y alertas mediante GitHub Issues.
+- [Desarrollo local](docs/development.md): grupos de dependencias, validaciones
+  y límites entre carpetas.
 - [Pruebas](docs/testing.md): estrategia, ejecución y catálogo detallado de pruebas unitarias, de integración y de contratos.
 
 ## Calidad y contribución
