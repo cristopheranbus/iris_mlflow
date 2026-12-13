@@ -1,12 +1,11 @@
-.databricks/
-.ipynb_checkpoints/
-.jupyter-data/
-.jupyter/
-.ipython/
+# Jupyter state and checkpoints
 **/.ipynb_checkpoints/
 **/.jupyter-data/
 **/.jupyter/
 **/.ipython/
+
+# Databricks CLI state
+.databricks/
 
 # Local Python environments and generated caches
 .venv/
@@ -40,7 +39,3 @@ dist/
 *.sqlite
 *.sqlite3
 *.db-journal
-
-# Python-generated files
-__pycache__/
-*.pyc

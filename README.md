@@ -91,7 +91,7 @@ necesita reproducir un escenario.
 ### Ejecución local
 
 El modo local utiliza únicamente el dataset de desarrollo y una base MLflow
-canónica en la raíz del proyecto. No necesita Spark, Databricks Connect ni una
+canónica en `.local/mlflow/mlflow.db`, relativa a la raíz del proyecto. No necesita Spark, Databricks Connect ni una
 cuenta cloud.
 
 ```powershell
@@ -109,7 +109,6 @@ uv run --group notebooks jupyter notebook notebooks/training/xgboost.ipynb
 Para visualizar los runs locales desde la raíz del proyecto:
 
 ```powershell
-cd C:\Users\crist\Documents\MisDev\iris_mlflow
 uv run mlflow ui `
   --backend-store-uri sqlite:///.local/mlflow/mlflow.db `
   --host 127.0.0.1 `
@@ -204,7 +203,7 @@ La guía de interpretación se encuentra en
 
 - Librería Python compartida para la lógica de negocio.
 - Notebooks enfocados en orquestación y presentación del flujo.
-- Pytest con cobertura mínima del 85%.
+- Pytest con cobertura mínima del 90% de sentencias y 85% de ramas.
 - Ruff para lint y formato.
 - MyPy para verificación de tipos.
 - Build reproducible del paquete.
@@ -318,8 +317,6 @@ contrato funcional.
 | [`tests/contracts/`](tests/contracts/) | Comprueba notebooks, bundle, workflows, documentación y configuración. |
 | [`tests/conftest.py`](tests/conftest.py) | Proporciona fixtures y configuración compartida por la suite. |
 | [`tests/fixtures`](tests/fixtures) | Reserva datos pequeños y estables para pruebas que no deben depender del CSV de desarrollo. |
-| [`tests/unit`](tests/unit) | Documenta el alcance de las pruebas unitarias. |
-| [`tests/integration`](tests/integration) | Documenta las validaciones que requieren servicios o infraestructura externa. |
 
 ## Inicio rápido del flujo de promoción
 
@@ -413,6 +410,9 @@ uv run --group test --group quality mypy --config-file quality/mypy.ini src test
 uv build
 uv run --no-sync python quality/smoke_wheel.py --python 3.12
 ```
+
+Las convenciones para asistentes y agentes de código, independientes del
+proveedor de LLM, están en [`AGENTS.md`](AGENTS.md).
 
 Las pull requests deben mantener pruebas, lint, formato, tipos, build y
 escaneo de secretos aprobados. Los cambios en notebooks, configuración o
