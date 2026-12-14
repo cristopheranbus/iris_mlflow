@@ -14,7 +14,7 @@ ROOT = Path(__file__).parents[2]
 
 
 def test_relative_documentation_links_resolve() -> None:
-    documents = [ROOT / "README.md", *(ROOT / "docs").rglob("*.md")]
+    documents = [ROOT / "README.md", ROOT / "AGENTS.md", *(ROOT / "docs").rglob("*.md")]
     pattern = re.compile(r"\[[^]]+\]\((?!https?://|#)([^)#]+)(?:#[^)]+)?\)")
     missing: list[str] = []
     for document in documents:
@@ -56,6 +56,18 @@ def test_repository_separates_package_notebooks_quality_and_operations() -> None
     assert all(path.exists() for path in expected)
     assert not (ROOT / "tools/pyproject.toml").exists()
     assert not (ROOT / "tools/src").exists()
+
+
+def test_agent_instructions_are_provider_agnostic() -> None:
+    assert (ROOT / "AGENTS.md").is_file()
+    vendor_specific = (
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".github/copilot-instructions.md",
+    )
+    assert [name for name in vendor_specific if (ROOT / name).exists()] == []
 
 
 def test_python_version_and_default_development_groups_are_pinned() -> None:

@@ -6,10 +6,13 @@ wheel, publica notebooks y configura el DAG serverless
 
 ## Aislamiento de ambientes
 
-| Target | Modelo | Endpoint | Job |
-|---|---|---|---|
-| `dev` | `workspace.default.iris_classifier_dev` | `iris-classifier-dev` | `model-deployment-dev` |
-| `prod` | `workspace.default.iris_classifier` | `iris-classifier` | `model-deployment` |
+| Target | Modelo | Endpoint | Jobs | Inference table |
+|---|---|---|---|---|
+| `dev` | `workspace.default.iris_classifier_dev` | `iris-classifier-dev` | `model-deployment-dev`, `-connect`, `-monitoring` | `workspace.default.iris_classifier_dev_payload` |
+| `prod` | `workspace.default.iris_classifier` | `iris-classifier` | `model-deployment`, `-connect`, `-monitoring` | `workspace.default.iris_classifier_payload` |
+
+Cada target fija también `promotion_profile` (`dev` o `prod`), que selecciona
+`config/promotion.<perfil>.toml`.
 
 La tabla `workspace.default.iris_features` es compartida y de sólo lectura. Cada
 modelo conserva un `deployment_job_id` distinto. Producción sólo se ejecuta
