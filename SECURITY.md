@@ -8,6 +8,8 @@ notebooks, variables versionadas ni artefactos de MLflow.
 
 ## Excepciones temporales
 
-`PYSEC-2026-3552` se ignora temporalmente porque MLflow 3.15 restringe la dependencia
-`cryptography` por debajo de la versión corregida. La excepción debe retirarse cuando
-MLflow publique una versión compatible; cualquier otro advisory continúa bloqueando CI.
+CI ejecuta `pip-audit` sin ignorar advisories (`--ignore-vuln` está prohibido por
+contrato). Para resolver `PYSEC-2026-3552`, `pyproject.toml` fuerza
+`cryptography>=50,<51` mediante `override-dependencies`, porque MLflow 3.15 todavía
+declara `cryptography<50`. El override debe retirarse cuando MLflow publique una
+versión compatible.

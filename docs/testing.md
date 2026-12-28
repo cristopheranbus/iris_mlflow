@@ -67,6 +67,7 @@ ni escriben en un backend real de MLflow.
 | [`test_deployment.py`](../tests/unit/test_deployment.py) | Gates de calidad, métricas no finitas, create/update, snapshot, rollback y estados del endpoint. | Promover un modelo degradado o dejar serving en un estado inconsistente. |
 | [`test_evaluation.py`](../tests/unit/test_evaluation.py) | Métricas, probabilidades, tablas, ROC, lift, cumulative gain y feature importance. | Publicar evidencia de evaluación incompleta o con formato inestable. |
 | [`test_feature_table.py`](../tests/unit/test_feature_table.py) | Creación idempotente, esquema Spark, nulos, duplicados, carreras y clave primaria. | Sobrescribir o aceptar una tabla Unity Catalog inválida. |
+| [`test_monitoring.py`](../tests/unit/test_monitoring.py) | Configuración versionada de monitoreo, umbrales inválidos o no finitos, datos insuficientes, recuperación y drift. | Alertas falsas o silenciadas, o un monitoreo que modifique Champion. |
 | [`test_local_deployment.py`](../tests/unit/test_local_deployment.py) | Aprobación local, promoción, rollback disponible y escritura del manifiesto. | Que la simulación local difiera del ciclo de gobierno esperado. |
 | [`test_preflight.py`](../tests/unit/test_preflight.py) | Comandos del CLI de Databricks, errores de cuenta, grants, identidad OIDC y validación completa previa al bundle. | Iniciar un despliegue con una cuenta, identidad o permisos incorrectos. |
 | [`test_registry.py`](../tests/unit/test_registry.py) | Tags, descripciones, aliases, verificación y métricas enlazadas a runs. | Perder trazabilidad entre modelo, evaluación y estado de promoción. |
@@ -132,7 +133,7 @@ crean infraestructura.
 | [`test_configuration.py`](../tests/contracts/test_configuration.py) | Coherencia de `local.env.example` y nombres usados en el flujo local. | Entregar instrucciones locales que no coincidan con la configuración real. |
 | [`test_coverage_policy.py`](../tests/contracts/test_coverage_policy.py) | Aceptación y rechazo independiente de los umbrales de sentencias y ramas. | Que una métrica alta oculte una caída de la otra. |
 | [`test_notebooks.py`](../tests/contracts/test_notebooks.py) | Helpers obligatorios, APIs prohibidas, inputs dinámicos, orden del rollback, outputs vacíos y compilación. | Duplicar lógica, persistir estado o perder salvaguardas de despliegue. |
-| [`test_repository.py`](../tests/contracts/test_repository.py) | Enlaces relativos e inclusión de estados generados en `.gitignore`. | Documentación rota o artefactos locales versionados accidentalmente. |
+| [`test_repository.py`](../tests/contracts/test_repository.py) | Enlaces relativos, estados generados en `.gitignore`, versiones fijadas y `AGENTS.md` como única guía de agentes. | Documentación rota, artefactos locales versionados o instrucciones atadas a un proveedor de LLM. |
 | [`test_workflows.py`](../tests/contracts/test_workflows.py) | Orden, nombres, jobs, triggers, permisos, concurrencia y acciones fijadas de GitHub Actions. | Perder checks, protecciones o condiciones de despliegue al reorganizar CI/CD. |
 
 Los helpers de [`conftest.py`](../tests/contracts/conftest.py) centralizan la raíz
